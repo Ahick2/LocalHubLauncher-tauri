@@ -15,8 +15,14 @@ const log = (sequence: number): LogRecord => ({
 });
 
 describe('service selection and sorting', () => {
-  it('preserves a group on right-click and extends Shift selection', () => {
+  it('preserves the selected group when right-clicking inside it', () => {
     expect([...selectRow(new Set(['a', 'b']), 'b', ['a', 'b', 'c'], 'a', { context: true })]).toEqual(['a', 'b']);
+  });
+  it('selects only the right-clicked item when it is outside the group', () => {
+    expect([...selectRow(new Set(['a', 'b']), 'c', ['a', 'b', 'c'], 'a', { context: true })]).toEqual(['c']);
+    expect([...selectRow(new Set(['a']), 'b', ['a', 'b', 'c'], 'a', { context: true })]).toEqual(['b']);
+  });
+  it('extends Shift selection across the ordered rows', () => {
     expect([...selectRow(new Set(['a']), 'c', ['a', 'b', 'c'], 'a', { range: true })]).toEqual(['a', 'b', 'c']);
   });
   it('sorts PIDs numerically without changing selection identity', () => {

@@ -32,7 +32,8 @@ export function selectRow(
   selected: Set<string>, id: string, ordered: string[], anchor: string | null,
   modifiers: { toggle?: boolean; range?: boolean; context?: boolean },
 ): Set<string> {
-  if (modifiers.context) return new Set([...selected, id]);
+  // 右键已在选区内时保留整组，便于批量操作；右键选区外的项则改为只选中该项。
+  if (modifiers.context) return selected.has(id) ? selected : new Set([id]);
   if (modifiers.range && anchor && ordered.includes(anchor)) {
     const a = ordered.indexOf(anchor), b = ordered.indexOf(id);
     const range = ordered.slice(Math.min(a, b), Math.max(a, b) + 1);
